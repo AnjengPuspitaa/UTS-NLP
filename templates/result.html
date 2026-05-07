@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hasil Analisis Ulasan</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Hasil Analisis Ulasan Aplikasi</h1>
+
+      <div class="query-box"><strong>Kata kunci:</strong> {{ query }}</div>
+
+      <h3>Top 5 Ulasan Paling Relevan:</h3>
+
+      <ol>
+        {% for item in results %}
+        <li>
+          <strong>Similarity Score:</strong> {{ item.score }} <br /><br />
+          {{ item.text }}
+        </li>
+        {% endfor %}
+      </ol>
+
+      <!-- Topic Modeling -->
+      <h3>Topik Utama Berdasarkan Query (LDA):</h3>
+
+      <div class="topic-container">
+        {% for topic in topics %}
+        <div class="topic-card">
+          <h4>{{ topic.label }}</h4>
+          <p><strong>Keywords:</strong> {{ topic.keywords }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <a href="/" class="back-link">← Kembali ke Halaman Utama</a>
+    </div>
+  </body>
+</html>

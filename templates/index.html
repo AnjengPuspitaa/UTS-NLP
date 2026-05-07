@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sistem Ulasan Aplikasi Berbasis NLP</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Sistem Ulasan Aplikasi Berbasis NLP</h1>
+
+      <p class="subtitle">
+        Cari Kata Kunci Ulasan Aplikasi di Google Play Store
+      </p>
+
+      <form method="POST" action="/search">
+        <div class="search-box">
+          <input
+            type="text"
+            name="query"
+            placeholder="Contoh: login error, app crash, update bug"
+            required
+          />
+          <button type="submit">Cari</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>
